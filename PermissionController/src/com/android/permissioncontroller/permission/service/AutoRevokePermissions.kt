@@ -51,7 +51,13 @@ private const val LOG_TAG = "AutoRevokePermissions"
 const val DEBUG_AUTO_REVOKE = true
 
 val AUTO_REVOKE_EXEMPT_PERMISSIONS =
-    listOf(Manifest.permission.ACTIVITY_RECOGNITION, Manifest.permission.POST_NOTIFICATIONS)
+    listOf(
+        Manifest.permission.ACTIVITY_RECOGNITION,
+        Manifest.permission.POST_NOTIFICATIONS,
+        // The Network permission is toggled explicitly by the user and granted by default,
+        // so auto-revoke must not silently strip network access from unused apps.
+        Manifest.permission.INTERNET
+    )
 
 private val SERVER_LOG_ID =
     PERMISSION_GRANT_REQUEST_RESULT_REPORTED__RESULT__AUTO_UNUSED_APP_PERMISSION_REVOKED

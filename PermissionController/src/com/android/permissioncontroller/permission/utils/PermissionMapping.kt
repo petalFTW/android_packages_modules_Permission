@@ -37,6 +37,9 @@ object PermissionMapping {
 
     private const val LOG_TAG = "PermissionMapping"
 
+    /** The platform permission group covering network access permissions. */
+    private const val NETWORK_PERMISSION_GROUP = "android.permission-group.NETWORK"
+
     private val PERMISSION_GROUPS_TO_DATA_CATEGORIES: Map<String, List<String>> =
         mapOf(Manifest.permission_group.LOCATION to listOf(DataCategoryConstants.CATEGORY_LOCATION))
 
@@ -72,6 +75,10 @@ object PermissionMapping {
     private val HEALTH_PERMISSIONS_SET: MutableSet<String> = mutableSetOf()
 
     init {
+        // The network permission group for INTERNET, which is a runtime permission that's
+        // granted by default and toggled by the user to deny network access to apps.
+        PLATFORM_PERMISSIONS[Manifest.permission.INTERNET] = NETWORK_PERMISSION_GROUP
+
         PLATFORM_PERMISSIONS[Manifest.permission.READ_CONTACTS] = Manifest.permission_group.CONTACTS
         PLATFORM_PERMISSIONS[Manifest.permission.WRITE_CONTACTS] =
             Manifest.permission_group.CONTACTS
